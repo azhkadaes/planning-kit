@@ -10,15 +10,15 @@ Built from: your earlier GPT template (kept: stable IDs, acceptance scenarios wi
 
 ## 1. Best practices in one page
 
-**Decide first, generate second.** AI makes code cheap, so it will happily build the wrong structure fast. Settle the decisions that must not be improvised (scope, data ownership, trust boundaries, routes, build order) before asking for code. *(Aning)*
+**Decide first, generate second.** AI makes code cheap, so it will happily build the wrong structure fast. Settle the decisions that must not be improvised (scope, data ownership, trust boundaries, routes, build order) before asking for code. 
 
-**Write what you are NOT building.** Agents fill gaps with plausible features (reviews, accounts, dashboards). An explicit non-goals list blocks "reasonable but unwanted invention". *(Aning)*
+**Write what you are NOT building.** Agents fill gaps with plausible features (reviews, accounts, dashboards). An explicit non-goals list blocks "reasonable but unwanted invention". 
 
-**Every rule says why.** "Database: Postgres" is weak. "UI never queries the DB directly; data access goes through repositories so storage can change" is a constraint an agent can follow and a reviewer can check. *(Aning)*
+**Every rule says why.** "Database: Postgres" is weak. "UI never queries the DB directly; data access goes through repositories so storage can change" is a constraint an agent can follow and a reviewer can check. 
 
-**Unresolved means written as unresolved.** Never let the agent choose business logic because the prompt was silent. Open questions block only the tasks that depend on them. *(Aning, GPT template)*
+**Unresolved means written as unresolved.** Never let the agent choose business logic because the prompt was silent. Open questions block only the tasks that depend on them. 
 
-**Give every responsibility one obvious home and one extension point.** Otherwise the agent builds `Parser2` beside `Parser`, or grows a god-file. Keep a "where does X go" map. *(Architect→CTO)*
+**Give every responsibility one obvious home and one extension point.** Otherwise the agent builds `Parser2` beside `Parser`, or grows a god-file. Keep a "where does X go" map. 
 
 **A few dependency rules, enforced by tests.** One page of rules with reasons (e.g. domain must not import infrastructure), then architecture tests that fail the build. Functional tests can pass while boundaries are broken: in one benchmark only 13% of passing patches were architecturally correct. 
 
