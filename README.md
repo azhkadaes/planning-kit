@@ -1,4 +1,4 @@
-# AI Coding Planning Kit
+# Planning Kit
 
 A reusable set of files to fill in **before** an AI agent writes code, plus the commands that keep every agent session consistent during development. Copy this folder into the project root and follow **`GUIDE.md`** step by step.
 
