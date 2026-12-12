@@ -20,23 +20,23 @@ Built from: your earlier GPT template (kept: stable IDs, acceptance scenarios wi
 
 **Give every responsibility one obvious home and one extension point.** Otherwise the agent builds `Parser2` beside `Parser`, or grows a god-file. Keep a "where does X go" map. *(Architect→CTO)*
 
-**A few dependency rules, enforced by tests.** One page of rules with reasons (e.g. domain must not import infrastructure), then architecture tests that fail the build. Functional tests can pass while boundaries are broken: in one benchmark only 13% of passing patches were architecturally correct. *(Architect→CTO)*
+**A few dependency rules, enforced by tests.** One page of rules with reasons (e.g. domain must not import infrastructure), then architecture tests that fail the build. Functional tests can pass while boundaries are broken: in one benchmark only 13% of passing patches were architecturally correct. 
 
-**Small, navigable, current context beats big context.** A tiny root rules file (AGENTS.md / CLAUDE.md) that points to deeper docs; load per-feature docs only when needed. Skip history and aspirations. Add rules learned from real agent failures; generic boilerplate adds cost without helping. *(Architect→CTO)*
+**Small, navigable, current context beats big context.** A tiny root rules file (AGENTS.md / CLAUDE.md) that points to deeper docs; load per-feature docs only when needed. Skip history and aspirations. Add rules learned from real agent failures; generic boilerplate adds cost without helping. 
 
-**Closed sets, not plausible values.** Give the agent a token list, enum list, route list, and glossary so it picks from named options instead of inventing. Audit for hard-coded values. *(Friedman/Pandya)*
+**Closed sets, not plausible values.** Give the agent a token list, enum list, route list, and glossary so it picks from named options instead of inventing. Audit for hard-coded values. *
 
-**Decisions are infrastructure.** Every decision goes into a spec file the agent reads; when the system changes, a sync step flags which specs are stale. *(Friedman/Pandya)*
+**Decisions are infrastructure.** Every decision goes into a spec file the agent reads; when the system changes, a sync step flags which specs are stale. 
 
-**Prove the architecture with a thin vertical slice.** The first task is a smoke test through every layer (UI → service → repository → validation → DB), not a feature. *(Aning, GPT template)*
+**Prove the architecture with a thin vertical slice.** The first task is a smoke test through every layer (UI → service → repository → validation → DB), not a feature. 
 
-**Build in bounded phases with evidence.** Each task names the requirement IDs it covers, what it must not touch, the exact commands to verify, and the evidence to report. *(Aning, PangeranSilaen, GPT template)*
+**Build in bounded phases with evidence.** Each task names the requirement IDs it covers, what it must not touch, the exact commands to verify, and the evidence to report. 
 
-**Traceability across files.** Every requirement appears in design and in a task; terms are identical across files; update all affected files together when scope changes. *(PangeranSilaen)*
+**Traceability across files.** Every requirement appears in design and in a task; terms are identical across files; update all affected files together when scope changes.
 
-**Tests are the agent's feedback loop, planned before tasks.** Every acceptance scenario, rule and boundary maps to a named test; agents write the failing test first and may never weaken one. *(GPT template, Architect→CTO, PangeranSilaen)*
+**Tests are the agent's feedback loop, planned before tasks.** Every acceptance scenario, rule and boundary maps to a named test; agents write the failing test first and may never weaken one. 
 
-**Production readiness is a separate, later gate.** Reliability, security, observability, data quality, cost and ownership are checked before launch, not at kickoff. *(Bathula, Aning)*
+**Production readiness is a separate, later gate.** Reliability, security, observability, data quality, cost and ownership are checked before launch, not at kickoff. 
 
 ---
 
@@ -118,5 +118,4 @@ Follow `GUIDE.md`. In short: fill 01 → 08 with `/plan-doc`, derive tests and t
 - Emmanuel Aning, *Architecture First, Code Later* — https://www.aningdesign.com/blog/software-architecture-before-coding-ai-apps
 - Vitaly Friedman (summarizing Hardik Pandya), *How To Make Your Design System AI-Ready* — https://www.linkedin.com/feed/update/activity:7453353661184811009 and https://smashingmagazine.com/2026/06/how-make-design-system-ai-ready/
 - Baharath Bathula, *Designing Production Data & AI Systems* (production readiness scorecard, data quality checklist) — https://github.com/BaharathBathula/designing-production-data-ai-systems
-- Pangeran Silaen, *template-prd* (design / requirements / tasks split, EARS-style criteria, `_Requirements:_` links) — https://github.com/PangeranSilaen/template-prd
 - *Designing Architectures That Play Well With AI Agents* — https://architecttocto.substack.com/p/designing-architectures-that-play
